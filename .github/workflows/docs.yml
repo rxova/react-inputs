@@ -33,6 +33,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - uses: rxova/shared/actions/turbo-cache@main
       - run: pnpm install --frozen-lockfile
       # `docs:build` is a Turbo task: it builds the component packages first

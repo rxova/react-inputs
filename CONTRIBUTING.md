@@ -35,10 +35,10 @@ semver.
 
 Requirements:
 
-- **Developing this repo: Node `>= 22.13`** (see `.nvmrc`, pinned to 24). This is a pnpm
-  constraint — pnpm 11 imports `node:sqlite` and crashes on older Node.
+- **Developing this repo: Node `>= 26`** (`.nvmrc` pins the major). CI runs on it too.
 - **Using the published packages: Node `>= 20.19`** (`engines.node`). CI still runs the unit
-  suites on Node 20 so the support claim stays tested rather than assumed.
+  suites on Node 22 and 24, and packs, installs and loads every published package on Node 20.19,
+  so the support claim stays tested rather than assumed.
 - pnpm, pinned via `packageManager` in `package.json`.
 
 ```bash

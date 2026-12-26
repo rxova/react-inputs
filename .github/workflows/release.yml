@@ -34,6 +34,8 @@ jobs:
     # through Turbo, then `changeset publish`. Husky is off in the shared job,
     # so the version commit does not run the browser-backed pre-commit hook.
     uses: rxova/shared/.github/workflows/changesets-release.yml@main
+    with:
+      node-version: "26"
 
   # Verifies the registry, rather than the workspace, after a publish: waits
   # until npm serves each version changesets/action reported, installs them
@@ -50,6 +52,8 @@ jobs:
         with:
           ref: ${{ github.event.repository.default_branch }}
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - run: pnpm install --frozen-lockfile
       - name: Verify freshly published packages from npm
         env:
