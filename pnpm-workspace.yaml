@@ -18,17 +18,18 @@ overrides:
   # The upper bound is load-bearing: the replacement side is a range, not just
   # a floor, so a bare '>=3.1.5' resolves to the newest 4.x and silently pushes
   # ajv across a major.
-  fast-uri@3: ">=3.1.6 <4"
+  #
+  # Raised to 3.1.9 for GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr (moderate) and
+  # two low siblings, on the same ajv paths.
+  fast-uri@3: ">=3.1.9 <4"
   # GHSA-5p4m-2wfm-xmqj: quadratic CPU consumption resolving !!omap (DoS on
-  # untrusted YAML). Both major lines resolve here and both are vulnerable, so
-  # each needs its own entry — the 3.x fix was not backported below 3.15.1.
-  # 3.x arrives via changesets > @manypkg/get-packages > read-yaml-file; 4.x via
-  # changesets' own parser and commitlint's cosmiconfig. Dev-only, never
-  # shipped, and none of it parses YAML from outside the repo.
-  # The upper bounds are load-bearing for the same reason as fast-uri above:
-  # js-yaml 5.x exists, so a bare '>=4.3.1' would drag both lines across a major
-  # that these dependents do not declare support for.
-  js-yaml@3: ">=3.15.1 <4"
+  # untrusted YAML). 4.x arrives via changesets' own parser and commitlint's
+  # cosmiconfig. Dev-only, never shipped, and none of it parses YAML from
+  # outside the repo. The 3.x entry that sat beside this one went when
+  # changesets dropped read-yaml-file, the last thing asking for that line.
+  # The upper bound is load-bearing for the same reason as fast-uri above:
+  # js-yaml 5.x exists, so a bare '>=4.3.1' would drag these dependents across a
+  # major they do not declare support for.
   js-yaml@4: ">=4.3.2 <5"
   # GHSA-2v37-7h3g-55p8: a custom alphabet with size zero loops forever (DoS).
   # Only the 3.x line is affected — 5.1.16 and 6.0.0 also resolve here and both
@@ -80,8 +81,10 @@ overrides:
   # `^6.15.2`, so neither has a release to bump to. Scoped to 6.x, the only line
   # that resolves here.
   #
+  # Raised to 6.16.1 for GHSA-6pq8-jhm2-2vcw (moderate), on the same path.
+  #
   # Upper bound load-bearing as above.
-  qs@6: ">=6.16.0 <7"
+  qs@6: ">=6.16.1 <7"
 
   # GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm and two siblings (high): undici
   # below 8.12.2 drops TLS options in Agent (certificate validation bypass),
@@ -101,17 +104,6 @@ overrides:
   #
   # Upper bound load-bearing as above.
   body-parser@2: ">=2.4.0 <3"
-
-  # GHSA-9rgm-9g3h-6x36: devalue <5.9.1 can be driven into a denial of service
-  # by malformed input to `parse`/`unflatten`; 5.9.2 is the first patched
-  # release. Reached only through Astro (and @astrojs/react), which declares `^5.8.1` -- still
-  # true of the latest astro -- so no bump here reaches it. Moderate, so
-  # `audit:check` does not gate on it, but it is an open Dependabot alert.
-  # Closed below 6 so it stays on the line Astro declares. Drop this once Astro
-  # depends on >=5.9.2 itself.
-  #
-  # Upper bound load-bearing as above.
-  devalue@5: ">=5.9.2 <6"
 
   # GHSA-gfr2-rv44-r23c (high) and its low companion: a single multi-line link
   # reference definition renders in quadratic time (DoS on untrusted Markdown).
@@ -143,7 +135,25 @@ overrides:
   # selectors it parses are expressive-code's own. Dev-only, never shipped.
   # Scoped to 7.x, the only line that resolves here. Upper bound load-bearing
   # as above.
-  postcss-selector-parser@7: ">=7.1.6 <8"
+  #
+  # Raised to 7.1.8 for GHSA-67xj-gfww-g738 (moderate). The 7.x line now arrives
+  # through eslint-plugin-astro, and expressive-code's postcss-nested asks for
+  # 6.x, which has its own patched release for both advisories: 6.1.6.
+  postcss-selector-parser@6: ">=6.1.6 <7"
+  postcss-selector-parser@7: ">=7.1.8 <8"
+  # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (high) in domutils below 4.1.0,
+  # and three moderates in css-what below 8.1.0. Reached only through Astro >
+  # svgo in the docs build, optimising SVGs this repository authors. svgo 4.1.0
+  # is the latest and still asks for css-select 6 and css-what 7, whose lines
+  # have no patch; css-select 7 is the release built on the patched domutils 4.
+  # Drop both once svgo moves.
+  "svgo>css-select": ">=7.0.0 <8"
+  "svgo>css-what": ">=8.1.0 <9"
+  # GHSA-qxr8-q827-836c (moderate): fixed in 14.0.6 and not backported to 13.x.
+  # Reached only through Storybook 10's docgen plugin, which asks for ^13.0.1
+  # and globs this repository's own sources; apps/storybook's docgen suite
+  # covers it. Drop with the move to Storybook 11, which no longer brings it in.
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ">=14.0.6 <15"
   # Not an advisory. @rxova/ts-utils 0.3.0 split its exports and the new
   # `./react` subpath gave it a `react` peer. The root workspace declares
   # ts-utils (the scripts use it) but no react of its own, so pnpm satisfied
