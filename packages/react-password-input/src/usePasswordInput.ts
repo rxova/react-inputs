@@ -194,7 +194,7 @@ export function usePasswordInput(options: UsePasswordInputOptions): UsePasswordI
   const [result, setResult] = useState<{ value: string; compromised: boolean } | null>(null);
   const [pending, setPending] = useState<string | null>(null);
 
-  const compromised = result !== null && result.value === value ? result.compromised : null;
+  const compromised = result?.value === value ? result.compromised : null;
   const checking = pending !== null && pending === value;
 
   const inputRef = useRef<HTMLInputElement | null>(null);
