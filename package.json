@@ -7,8 +7,8 @@
   "scripts": {
     "build": "turbo run build",
     "typecheck": "turbo run typecheck //#typecheck:scripts",
-    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/.eslintcache",
-    "lint:fix": "eslint . --fix --cache --cache-location node_modules/.cache/eslint/.eslintcache",
+    "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js . --cache --cache-location node_modules/.cache/eslint/.eslintcache",
+    "lint:fix": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js . --fix --cache --cache-location node_modules/.cache/eslint/.eslintcache",
     "format": "prettier --write . --cache --cache-location node_modules/.cache/prettier/.prettiercache",
     "format:check": "prettier --check . --cache --cache-location node_modules/.cache/prettier/.prettiercache",
     "test": "turbo run test //#test:scripts",

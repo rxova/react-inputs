@@ -57,7 +57,7 @@ pnpm test              # unit + browser suites across packages
 pnpm test:coverage     # enforces 95% per file
 pnpm e2e               # Playwright per package, max three suites at once
 pnpm e2e:serial        # Same suites, one package at a time for constrained machines
-pnpm lint / typecheck / format
+pnpm lint / typecheck / format   # lint raises Node's heap: one type-aware run spans every package
 pnpm size              # bundle-size budgets
 pnpm check:exports     # publint + attw
 ```
