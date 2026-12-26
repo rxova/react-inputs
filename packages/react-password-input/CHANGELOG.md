@@ -1,5 +1,11 @@
 # @rxova/react-password-input
 
+## 1.0.4
+
+### Patch Changes
+
+- [#132](https://github.com/rxova/react-inputs/pull/132) [`7a3709e`](https://github.com/rxova/react-inputs/commit/7a3709e5a32279b9bc8983688ac59f20ebc8a994) - Internal cleanup with the updated lint rules: the breach verdict is read with an optional chain. No API or behaviour change.
+
 ## 1.0.3
 
 ### Patch Changes
