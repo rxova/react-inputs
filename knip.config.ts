@@ -26,9 +26,6 @@ export default baseKnipConfig({
         // bindings — the file *is* the published artefact, and it stays a real
         // .tsx so the typecheck keeps it honest.
         "src/recipes/*/*.tsx",
-        // Named as a string in astro.config.mjs (`routeMiddleware:`), which
-        // knip reads as config rather than as an import.
-        "src/route-middleware.mjs",
       ],
       ignore: [
         // Two one-shot Docusaurus-to-Starlight migrations, deliberately kept:

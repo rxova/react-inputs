@@ -11,16 +11,16 @@
     "test:coverage": "vitest run"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.4",
-    "@astrojs/react": "^7.1.1",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/starlight": "^0.42.6",
-    "@chakra-ui/react": "^3.37.0",
+    "@chakra-ui/react": "^3.38.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mantine/core": "^9.7.3",
-    "@mantine/hooks": "^9.7.3",
-    "@mui/material": "^9.5.0",
+    "@mantine/core": "^9.9.2",
+    "@mantine/hooks": "^9.9.2",
+    "@mui/material": "^9.6.0",
     "@radix-ui/themes": "^3.3.0",
     "@rxova/astro-ui": "^0.8.0",
     "@rxova/brand": "^1.7.0",
@@ -33,24 +33,24 @@
     "@rxova/react-rating-input": "workspace:*",
     "@rxova/react-tags-input": "workspace:*",
     "@rxova/react-time-input": "workspace:*",
-    "antd": "^6.6.7",
-    "astro": "^7.4.2",
+    "antd": "^6.7.5",
+    "astro": "^7.5.3",
     "prism-react-renderer": "^2.4.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-live": "^5.0.1",
-    "sharp": "^0.35.5",
-    "starlight-links-validator": "^0.27.0",
-    "starlight-typedoc": "^0.23.1",
+    "sharp": "^0.35.6",
+    "starlight-links-validator": "^0.27.2",
+    "starlight-typedoc": "^0.23.3",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.4",
     "typescript": "6.0.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20"
