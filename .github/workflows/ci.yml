@@ -5,7 +5,8 @@ name: CI
 # this repository has: the browser suites with their coverage gate, the
 # Playwright e2e suites and the framework compatibility harnesses. The checks
 # are the ones `pnpm run verify` runs, and the pre-push hook runs that end to
-# end, so a green push is a green pipeline.
+# end, so a green push is a green pipeline. `node-version` is the major `.nvmrc`
+# pins; the unit matrix and the engines-floor job cover the older ones.
 #
 # Release is gated on this workflow succeeding for the commit being released,
 # so a push to main that skipped CI would never publish.
@@ -43,6 +44,8 @@ jobs:
   commitlint:
     name: commit messages
     uses: rxova/shared/.github/workflows/commit-messages.yml@main
+    with:
+      node-version: "26"
 
   # Lint, format, workflows, the repository's own checks, the full build (the
   # docs site and the Storybook workshop included) with the size budgets, and
@@ -54,6 +57,7 @@ jobs:
     if: needs.commitlint.outputs.code-changed == 'true' || needs.commitlint.outputs.docs-changed == 'true'
     uses: rxova/shared/.github/workflows/repo-checks.yml@main
     with:
+      node-version: "26"
       # Every fenced snippet in the READMEs and llms.txt files parses, every
       # llms.txt `## Props` row is a real prop, styling hooks are namespaced,
       # the e2e browser list is installed, and the scripts/ program typechecks.
@@ -90,6 +94,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - uses: rxova/shared/actions/turbo-cache@main
       - run: pnpm install --frozen-lockfile
       - uses: rxova/shared/actions/setup-playwright@main
@@ -109,6 +115,8 @@ jobs:
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/supply-chain.yml@main
+    with:
+      node-version: "26"
 
   # publint and attw, then `rxova-repo-config pack-smoke` for every published
   # package: the real tarball installed into a scratch project and loaded
@@ -118,14 +126,19 @@ jobs:
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/package-contract.yml@main
+    with:
+      node-version: "26"
 
-  # The packages declare Node >= 20.19, but pnpm needs >= 22.13 to install, so
-  # the floor is exercised against the real tarballs with plain `node`.
+  # Development is on Node 26 but the packages declare Node >= 20.19, which is
+  # older than pnpm itself can install on, so the floor is exercised against the
+  # real tarballs with plain `node`.
   node-floor:
     name: published packages on the engines floor
     needs: [commitlint]
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/node-floor-smoke.yml@main
+    with:
+      node-version: "26"
 
   # The peer range allows React 18, but the lockfile only ever installs 19, so
   # without this the minimum supported version is an untested claim. React is
@@ -140,6 +153,7 @@ jobs:
     if: needs.commitlint.outputs.code-changed == 'true'
     uses: rxova/shared/.github/workflows/react-minimum-version.yml@main
     with:
+      node-version: "26"
       react-version: 18.3.1
       types-version: 18.3.27
       types-dom-version: 18.3.7
@@ -164,6 +178,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - uses: rxova/shared/actions/turbo-cache@main
       - run: pnpm install --frozen-lockfile
       # The full set, from the one definition contributors use too.
@@ -192,6 +208,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: rxova/shared/actions/setup-pnpm@main
+        with:
+          node-version: "26"
       - uses: rxova/shared/actions/turbo-cache@main
       - run: pnpm install --frozen-lockfile
       - uses: rxova/shared/actions/setup-playwright@main
@@ -215,6 +233,7 @@ jobs:
     if: needs.commitlint.outputs.docs-only == 'true'
     uses: rxova/shared/.github/workflows/docs-checks.yml@main
     with:
+      node-version: "26"
       command: pnpm run format:check && pnpm run check:snippets
 
   # Any change to a file a published package ships needs a changeset — its
@@ -226,6 +245,8 @@ jobs:
     name: changeset present
     needs: [commitlint]
     uses: rxova/shared/.github/workflows/changeset-gate.yml@main
+    with:
+      node-version: "26"
 
   # The one check the org ruleset requires on main. `skipped` passes; `failure`
   # and `cancelled` do not. A job added above has to be added to `needs` here
