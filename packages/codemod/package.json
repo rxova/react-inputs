@@ -42,7 +42,7 @@
     "test:unit": "vitest run"
   },
   "dependencies": {
-    "jscodeshift": "^17.4.0"
+    "jscodeshift": "^17.4.1"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",
